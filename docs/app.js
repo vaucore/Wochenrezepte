@@ -3,7 +3,9 @@
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag"];
 const SAISONS = ["Frühling", "Sommer", "Herbst", "Winter"];
 
-const $ = (sel) => document.querySelector(sel);
+// Fehlt ein Element (z. B. weil der Browser noch eine alte index.html im Cache hat),
+// wird in ein unsichtbares Ersatz-Element geschrieben, statt die ganze Seite abzubrechen.
+const $ = (sel) => document.querySelector(sel) || document.createElement("div");
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
