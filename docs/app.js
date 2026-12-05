@@ -85,8 +85,44 @@ function passtZuSaison(r, saison) {
   return r.ganzjaehrig || r.saisons.includes(saison);
 }
 
+const EMOJIS = [
+  [/kürbis/i, "🎃"], [/pilz/i, "🍄"], [/spargel/i, "🌱"], [/bärlauch/i, "🌿"],
+  [/raclette|käsewähe|käsespätzli/i, "🧀"], [/pizza|flammkuchen/i, "🍕"],
+  [/melone/i, "🍉"], [/salat/i, "🥗"], [/curry|daal/i, "🍛"],
+  [/risotto|reis|paella/i, "🍚"], [/wähe|quiche|tarte/i, "🥧"],
+  [/lasagne|cannelloni|auflauf|überbacken/i, "🫕"],
+  [/spaghetti|pasta|teigwaren|nudeln/i, "🍝"], [/spätzli|schupfnudel/i, "🥘"],
+  [/eintopf|schmortopf/i, "🍲"], [/polenta/i, "🌽"], [/aubergine/i, "🍆"],
+  [/paprika|fajitas/i, "🫑"], [/rösti|kartoffel/i, "🥔"],
+  [/ei\b|omelette|shakshuka|spiegelei/i, "🍳"], [/toast|sandwich|fotzelschnitte/i, "🥪"],
+  [/wrap/i, "🌯"], [/teigtaschen/i, "🥟"], [/tofu/i, "🥢"], [/burrata|mozzarella|feta|halloumi/i, "🧀"],
+  [/randen/i, "🍠"], [/gnocchi/i, "🥕"],
+];
+function emojiFuer(name) {
+  for (const [re, e] of EMOJIS) if (re.test(name)) return e;
+  return "🍽️";
+}
+
+const SAISON_EMOJI = { "Frühling": "🌸", "Sommer": "☀️", "Herbst": "🍂", "Winter": "❄️" };
+const SAISON_TEXT = {
+  "Frühling": "Spargel, Bärlauch und erstes Grün.",
+  "Sommer": "Tomaten, Melonen und laue Abende.",
+  "Herbst": "Kürbis, Pilze und Marroni.",
+  "Winter": "Wärmendes aus Ofen und Topf.",
+};
+const SAISON_DEKO = {
+  "Frühling": ["🌸", "🌱", "🌿", "🥕", "🌷"],
+  "Sommer": ["☀️", "🍉", "🍅", "🌽", "🫑"],
+  "Herbst": ["🍂", "🎃", "🍄", "🌰", "🍎"],
+  "Winter": ["❄️", "🎃", "🧀", "🍲", "❄️"],
+};
+
+function saisonText(r) {
+  return r.ganzjaehrig ? "ganzjährig" : r.saisons.map((s) => SAISON_EMOJI[s] + " " + s).join("  ");
+}
+
 function linksHtml(r) {
-  if (r.url) return `<a href="${esc(r.url)}" target="_blank" rel="noopener">Rezept</a>`;
+  if (r.url) return `<a href="${esc(r.url)}" target="_blank" rel="noopener">Zum Rezept →</a>`;
   const q = encodeURIComponent(r.name.replace(/\(.*?\)/g, "").trim());
   return `<a href="https://duckduckgo.com/?q=site%3Afooby.ch+${q}" target="_blank" rel="noopener">FOOBY</a>` +
          `<a href="https://duckduckgo.com/?q=site%3Abettybossi.ch+${q}" target="_blank" rel="noopener">Betty Bossi</a>`;
@@ -118,13 +154,22 @@ function autoPlan(rezepte, saison, seed) {
   return gewaehlt.map((r, i) => ({ tag: TAGE[i], rezept: r.name }));
 }
 
-function zeigePlan(tage, rezepte) {
+function zeigePlan(tage, rezepte, von) {
   const nachName = new Map(rezepte.map((r) => [r.name.toLowerCase(), r]));
-  $("#plan").innerHTML = tage.map((t) => {
+  $("#plan").innerHTML = tage.map((t, i) => {
     const r = nachName.get(t.rezept.toLowerCase()) || { name: t.rezept, url: t.url || "" };
+    let datum = "";
+    if (von) {
+      const d = new Date(von); d.setDate(von.getDate() + i);
+      datum = `<span class="datum">${d.getDate()}.${d.getMonth() + 1}.</span>`;
+    }
     const notiz = t.notiz ? `<span class="notiz">${esc(t.notiz)}</span>` : "";
-    return `<li><span class="tag">${esc(t.tag)}</span><span><strong>${esc(t.rezept)}</strong>${notiz}` +
-           `<span class="notiz">${linksHtml(r).replace(/<\/a><a/g, "</a> · <a")}</span></span></li>`;
+    return `<li class="tag-karte" style="animation-delay:${i * 60}ms">
+      <span class="tag">${esc(t.tag)}${datum}</span>
+      <span class="emoji" aria-hidden="true">${emojiFuer(t.rezept)}</span>
+      <h3>${esc(t.rezept)}</h3>${notiz}
+      <span class="links">${linksHtml(r)}</span>
+    </li>`;
   }).join("");
 }
 
@@ -138,41 +183,75 @@ function zeigeNeue(daten) {
   }
   if (daten.stand) $("#neu-stand").textContent = "Stand " + datumKurz(parseDatum(daten.stand));
   box.innerHTML = daten.rezepte.map((r) => `
-    <article class="card">
-      <h3>${esc(r.titel)}</h3>
-      <span class="meta">${esc(r.quelle || "")}${r.zeit ? " · " + esc(r.zeit) : ""}${r.saisons ? " · " + esc(r.saisons.join(", ")) : ""}</span>
-      <p>${esc(r.beschreibung || "")}</p>
-      <a class="mehr" href="${esc(r.url)}" target="_blank" rel="noopener">Zum Rezept</a>
+    <article class="neu-karte">
+      <span class="badge-neu">Neu</span>
+      <div class="kopf">
+        <span class="emoji" aria-hidden="true">${emojiFuer(r.titel)}</span>
+        <span class="quelle">${esc(r.quelle || "Internet")}</span>
+      </div>
+      <div class="koerper">
+        <h3>${esc(r.titel)}</h3>
+        <div class="meta">
+          ${r.zeit ? `<span>⏱️ ${esc(r.zeit)}</span>` : ""}
+          ${r.saisons ? `<span>${r.saisons.map((s) => (SAISON_EMOJI[s] || "") + " " + esc(s)).join(" ")}</span>` : ""}
+        </div>
+        <p>${esc(r.beschreibung || "")}</p>
+        <a class="mehr" href="${esc(r.url)}" target="_blank" rel="noopener">Zum Rezept →</a>
+      </div>
     </article>`).join("");
 }
 
 // --- Alle Rezepte --------------------------------------------------------
 
+const KAT_EMOJI = [[/pasta|reis/i, "🍝"], [/ofen|pizza/i, "🥧"], [/kartoffel|pfanne/i, "🥔"], [/salat/i, "🥗"], [/wrap|schnell/i, "🌯"]];
+function katEmoji(k) {
+  for (const [re, e] of KAT_EMOJI) if (re.test(k)) return e;
+  return "🍽️";
+}
+
+const filter = { saison: "", kategorie: "" };
+
+function chips(container, werte, key, beschriftung, rezepte) {
+  const el = $(container);
+  el.innerHTML = [["", "Alle"], ...werte.map((w) => [w, beschriftung(w)])]
+    .map(([w, label]) => `<button type="button" class="chip" data-wert="${esc(w)}" aria-pressed="${filter[key] === w}">${esc(label)}</button>`)
+    .join("");
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    filter[key] = b.dataset.wert;
+    el.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
+    zeigeAlle(rezepte);
+  });
+}
+
 function zeigeAlle(rezepte) {
   const suche = $("#suche").value.trim().toLowerCase();
-  const saison = $("#filter-saison").value;
-  const kat = $("#filter-kategorie").value;
   const treffer = rezepte.filter((r) =>
     (!suche || r.name.toLowerCase().includes(suche)) &&
-    (!saison || passtZuSaison(r, saison)) &&
-    (!kat || r.kategorie === kat));
+    (!filter.saison || passtZuSaison(r, filter.saison)) &&
+    (!filter.kategorie || r.kategorie === filter.kategorie));
 
-  $("#anzahl").textContent = `${treffer.length} von ${rezepte.length}`;
+  $("#anzahl").textContent = `${treffer.length} von ${rezepte.length} Rezepten`;
   const gruppen = new Map();
   for (const r of treffer) {
     if (!gruppen.has(r.kategorie)) gruppen.set(r.kategorie, []);
     gruppen.get(r.kategorie).push(r);
   }
   $("#rezepte").innerHTML = gruppen.size === 0
-    ? `<p class="leer">Nichts gefunden.</p>`
+    ? `<p class="leer">Nichts gefunden. Vielleicht ein neues Rezept für die Sammlung?</p>`
     : [...gruppen].map(([k, liste]) => `
-      <h3>${esc(k)}</h3>
-      <ul class="rezeptliste">${liste.map((r) => `
-        <li>
-          <span>${esc(r.name)} <span class="saisons">${r.ganzjaehrig ? "ganzjährig" : esc(r.saisons.join(", "))}</span></span>
-          <span class="links">${linksHtml(r)}</span>
-        </li>`).join("")}
-      </ul>`).join("");
+      <div class="kategorie">
+        <h3><span aria-hidden="true">${katEmoji(k)}</span> ${esc(k)} <span class="zahl">${liste.length}</span></h3>
+        <div class="rezept-grid">${liste.map((r) => `
+          <div class="rezept">
+            <span class="emoji" aria-hidden="true">${emojiFuer(r.name)}</span>
+            <span class="name">${esc(r.name)}</span>
+            <span class="saisons">${saisonText(r)}</span>
+            <span class="links">${linksHtml(r)}</span>
+          </div>`).join("")}
+        </div>
+      </div>`).join("");
 }
 
 // --- Start ---------------------------------------------------------------
@@ -185,6 +264,16 @@ async function laden(pfad) {
   } catch {
     return null;
   }
+}
+
+function hero(saison, woche, anzahl) {
+  document.body.dataset.saison = saison;
+  $("#hero-kicker").textContent = `${SAISON_EMOJI[saison]} ${saison} · KW ${woche}` + (anzahl ? ` · ${anzahl} Rezepte` : "");
+  $("#hero-lead").textContent = `Unsere vegetarischen Lieblingsrezepte. Jetzt in Saison: ${SAISON_TEXT[saison]}`;
+  const deko = SAISON_DEKO[saison];
+  const pos = [[78, 12, 4.5, -12], [88, 55, 3.2, 10], [66, 62, 2.6, 18], [92, 8, 2.4, 20], [58, 18, 2.2, -8]];
+  $("#hero-deko").innerHTML = pos.map(([x, y, s, r], i) =>
+    `<span style="left:${x}%;top:${y}%;--s:${s}rem;--r:${r}deg">${deko[i % deko.length]}</span>`).join("");
 }
 
 async function start() {
@@ -200,21 +289,21 @@ async function start() {
   const freitag = new Date(montag); freitag.setDate(montag.getDate() + 4);
   const saison = saisonVon(montag);
   const { jahr, woche } = isoWoche(montag);
-  $("#saison-badge").textContent = saison;
+  hero(saison, woche, rezepte.length);
 
   const geplantGueltig = plan && plan.tage && plan.bis && parseDatum(plan.bis) >= new Date(heute.getFullYear(), heute.getMonth(), heute.getDate());
 
   function zeigeGeplant() {
     const von = parseDatum(plan.von), bis = parseDatum(plan.bis);
     $("#plan-info").textContent = `Geplant für ${datumKurz(von)} bis ${datumKurz(bis)}.` + (plan.notiz ? " " + plan.notiz : "");
-    zeigePlan(plan.tage, rezepte);
+    zeigePlan(plan.tage, rezepte, von);
     $("#zurueck").hidden = true;
   }
   function zeigeAuto(seed, gemischt) {
     $("#plan-info").textContent = gemischt
-      ? `Neu gemischter ${saison}-Vorschlag aus dem Backlog.`
-      : `Automatischer ${saison}-Vorschlag für ${datumKurz(montag)} bis ${datumKurz(freitag)} (KW ${woche}).`;
-    zeigePlan(autoPlan(rezepte, saison, seed), rezepte);
+      ? `Neu gemischt aus allen Rezepten, die gerade in die Saison passen.`
+      : `Saisonaler Vorschlag für ${datumKurz(montag)} bis ${datumKurz(freitag)}. Er wechselt jede Woche.`;
+    zeigePlan(autoPlan(rezepte, saison, seed), rezepte, gemischt ? null : montag);
     $("#zurueck").hidden = !geplantGueltig;
   }
 
@@ -224,13 +313,9 @@ async function start() {
 
   zeigeNeue(neue);
 
-  const katSelect = $("#filter-kategorie");
-  for (const k of [...new Set(rezepte.map((r) => r.kategorie))]) {
-    katSelect.insertAdjacentHTML("beforeend", `<option>${esc(k)}</option>`);
-  }
-  for (const id of ["#suche", "#filter-saison", "#filter-kategorie"]) {
-    $(id).addEventListener("input", () => zeigeAlle(rezepte));
-  }
+  chips("#chips-saison", SAISONS, "saison", (s) => SAISON_EMOJI[s] + " " + s, rezepte);
+  chips("#chips-kategorie", [...new Set(rezepte.map((r) => r.kategorie))], "kategorie", (k) => katEmoji(k) + " " + k, rezepte);
+  $("#suche").addEventListener("input", () => zeigeAlle(rezepte));
   if (!md) $("#rezepte").innerHTML = `<p class="leer">Backlog konnte nicht geladen werden.</p>`;
   else zeigeAlle(rezepte);
 }
