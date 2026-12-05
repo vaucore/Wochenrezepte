@@ -1,86 +1,220 @@
 :root {
-  --bg: #faf7f2;
+  --bg: #fbf8f3;
   --card: #ffffff;
-  --text: #2b2a28;
-  --muted: #6f6a62;
-  --line: #e7e1d7;
+  --text: #2d2a26;
+  --muted: #756e64;
+  --line: #ece5da;
+  --shadow: 0 1px 2px rgba(60, 40, 20, .06), 0 6px 20px rgba(60, 40, 20, .07);
+  --shadow-hover: 0 2px 4px rgba(60, 40, 20, .08), 0 14px 32px rgba(60, 40, 20, .12);
+  --radius: 18px;
+  /* Saisonfarben, werden per body[data-saison] gesetzt */
   --accent: #2f6b4f;
-  --accent-soft: #e4efe8;
-  --warm: #b4572e;
-  --radius: 12px;
+  --accent-soft: #e6f1ea;
+  --hero-1: #2f6b4f;
+  --hero-2: #6aa57f;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+body[data-saison="Winter"]   { --accent: #2f5d86; --accent-soft: #e5eef7; --hero-1: #1f3b5a; --hero-2: #5b8fb9; }
+body[data-saison="Frühling"] { --accent: #3d7a4a; --accent-soft: #e7f3e5; --hero-1: #3d7a4a; --hero-2: #e59bb3; }
+body[data-saison="Sommer"]   { --accent: #c2562b; --accent-soft: #fdeee2; --hero-1: #e0703a; --hero-2: #f3c04f; }
+body[data-saison="Herbst"]   { --accent: #a4472a; --accent-soft: #f8e9df; --hero-1: #7a2e24; --hero-2: #d98a3a; }
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1b1a18;
-    --card: #252421;
-    --text: #ece8e1;
-    --muted: #a39d93;
-    --line: #3a3833;
-    --accent: #7cc4a0;
-    --accent-soft: #2a3a31;
-    --warm: #e08a5f;
+    --bg: #181715;
+    --card: #23221f;
+    --text: #efebe4;
+    --muted: #a8a196;
+    --line: #34322d;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    --shadow-hover: 0 2px 4px rgba(0,0,0,.35), 0 14px 32px rgba(0,0,0,.35);
   }
+  body[data-saison] { --accent-soft: color-mix(in srgb, var(--accent) 22%, #23221f); }
+  body[data-saison] { --accent-text: color-mix(in srgb, var(--accent) 55%, white); }
 }
+
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
+  --accent-text: var(--accent);
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--sans);
+  font-size: 17px;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); }
-.wrap { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
-.site-header { border-bottom: 1px solid var(--line); padding: 2rem 0 1rem; margin-bottom: 1.5rem; }
-.site-header h1 { margin: 0; font-size: 2rem; }
-.lead { margin: .25rem 0 1rem; color: var(--muted); }
-nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-nav a { text-decoration: none; font-weight: 600; }
-section { margin-bottom: 3rem; }
-.section-head { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
-h2 { margin: 0 0 .25rem; font-size: 1.5rem; }
-h3 { margin: 1.5rem 0 .5rem; font-size: 1.1rem; }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
 .muted { color: var(--muted); }
 .small { font-size: .875rem; }
-.badge {
-  background: var(--accent-soft); color: var(--accent);
-  border-radius: 999px; padding: .1rem .7rem; font-size: .85rem; font-weight: 600;
+
+/* --- Hero ------------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, var(--hero-1), var(--hero-2));
+  padding: 3.5rem 0 3rem;
+  margin-bottom: 3rem;
+  border-radius: 0 0 36px 36px;
 }
-.plan { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .5rem; }
-.plan li {
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: .75rem 1rem; display: grid; grid-template-columns: 7.5rem 1fr; gap: .5rem; align-items: baseline;
+.hero-inhalt { position: relative; z-index: 1; }
+.hero-kicker {
+  display: inline-block; margin: 0 0 .75rem; padding: .25rem .8rem;
+  background: rgba(255,255,255,.18); border-radius: 999px;
+  font-weight: 700; font-size: .85rem; letter-spacing: .03em;
+  backdrop-filter: blur(4px);
 }
-.plan .tag { font-weight: 700; color: var(--warm); }
-.plan .notiz { display: block; color: var(--muted); font-size: .875rem; }
-@media (max-width: 520px) { .plan li { grid-template-columns: 1fr; gap: 0; } }
+.hero h1 {
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1.05; margin: 0;
+  letter-spacing: -.01em;
+}
+.hero-lead { font-size: 1.2rem; margin: .6rem 0 1.6rem; opacity: .92; max-width: 34rem; }
+.hero-nav { display: flex; gap: .6rem; flex-wrap: wrap; }
+.hero-nav a {
+  color: #fff; text-decoration: none; font-weight: 700;
+  padding: .5rem 1rem; border-radius: 999px;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
+  transition: background .2s;
+}
+.hero-nav a:hover { background: rgba(255,255,255,.3); }
+.hero-deko { position: absolute; inset: 0; pointer-events: none; }
+.hero-deko span {
+  position: absolute; font-size: var(--s, 3rem); opacity: .22;
+  transform: rotate(var(--r, 0deg));
+  filter: saturate(.8);
+}
+
+/* --- Abschnitte ------------------------------------------------------- */
+section { margin-bottom: 4rem; scroll-margin-top: 1rem; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem;
+}
+.eyebrow {
+  margin: 0; color: var(--accent-text); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em; font-size: .78rem;
+}
+h2 { font-family: var(--serif); font-weight: 700; font-size: 2rem; margin: 0; line-height: 1.2; }
+h3 { font-family: var(--serif); font-weight: 500; }
+
 .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
-button {
-  font: inherit; font-weight: 600; cursor: pointer;
-  background: var(--accent); color: var(--bg); border: 0; border-radius: 8px; padding: .5rem 1rem;
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--accent); color: #fff; border: 0; border-radius: 999px;
+  padding: .6rem 1.2rem; box-shadow: var(--shadow);
+  transition: transform .15s, box-shadow .15s;
 }
-button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 1rem; display: flex; flex-direction: column; gap: .4rem;
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.btn:active { transform: translateY(0); }
+.btn.ghost { background: transparent; color: var(--accent-text); border: 2px solid var(--accent); box-shadow: none; }
+
+/* --- Wochenplan ------------------------------------------------------- */
+.plan {
+  list-style: none; padding: 0; margin: 1.25rem 0 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 1rem;
 }
-.card h3 { margin: 0; }
-.card p { margin: 0; }
-.card .meta { color: var(--muted); font-size: .85rem; }
-.card a.mehr { margin-top: auto; font-weight: 600; }
-.filters { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
-.filters input, .filters select {
-  font: inherit; padding: .45rem .7rem; border-radius: 8px;
-  border: 1px solid var(--line); background: var(--card); color: var(--text);
+.tag-karte {
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.1rem 1.1rem 1rem; display: flex; flex-direction: column; gap: .35rem;
+  transition: transform .2s, box-shadow .2s;
+  animation: rein .4s ease both;
 }
-.filters input { flex: 1 1 220px; }
-.rezeptliste { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-.rezeptliste li {
-  padding: .55rem 0; border-bottom: 1px solid var(--line);
-  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+.tag-karte:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.tag-karte .tag { font-weight: 700; color: var(--accent-text); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.tag-karte .datum { color: var(--muted); font-size: .85rem; margin-left: .3rem; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.tag-karte .emoji {
+  font-size: 2.2rem; width: 3.6rem; height: 3.6rem; display: grid; place-items: center;
+  background: var(--accent-soft); border-radius: 50%; margin: .3rem 0 .2rem;
 }
-.rezeptliste .saisons { color: var(--muted); font-size: .85rem; }
-.rezeptliste .links { font-size: .85rem; display: flex; gap: .75rem; }
+.tag-karte h3 { font-size: 1.12rem; margin: 0; line-height: 1.3; }
+.tag-karte .notiz { color: var(--muted); font-size: .9rem; }
+.tag-karte .links { margin-top: auto; padding-top: .5rem; font-size: .88rem; display: flex; gap: .8rem; flex-wrap: wrap; font-weight: 600; }
+@keyframes rein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* --- Neu entdecken ---------------------------------------------------- */
+.neu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+.neu-karte {
+  position: relative; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: transform .2s, box-shadow .2s;
+}
+.neu-karte:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.neu-karte .kopf {
+  background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 40%, var(--card)));
+  padding: 1.4rem 1.25rem 1rem; display: flex; align-items: center; gap: 1rem;
+}
+.neu-karte .kopf .emoji { font-size: 3rem; line-height: 1; }
+.neu-karte .quelle {
+  display: inline-block; background: var(--card); color: var(--accent-text);
+  font-weight: 700; font-size: .78rem; padding: .15rem .6rem; border-radius: 999px;
+}
+.neu-karte .badge-neu {
+  position: absolute; top: .9rem; right: .9rem; background: var(--accent); color: #fff;
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: .2rem .6rem; border-radius: 999px;
+}
+.neu-karte .koerper { padding: 1rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+.neu-karte h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+.neu-karte .meta { color: var(--muted); font-size: .88rem; display: flex; gap: .4rem .9rem; flex-wrap: wrap; }
+.neu-karte p { margin: 0; }
+.neu-karte .mehr { margin-top: auto; padding-top: .5rem; font-weight: 700; text-decoration: none; }
+.neu-karte .mehr:hover { text-decoration: underline; }
+
+/* --- Alle Rezepte ----------------------------------------------------- */
+.filters { display: flex; flex-direction: column; gap: .75rem; margin: 1.25rem 0 1.5rem; }
+.suche {
+  display: flex; align-items: center; gap: .5rem; background: var(--card);
+  border-radius: 999px; padding: .2rem 1.1rem; box-shadow: var(--shadow); max-width: 520px;
+}
+.suche input {
+  font: inherit; border: 0; outline: 0; background: transparent; color: var(--text);
+  padding: .55rem 0; width: 100%;
+}
+.suche:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: flex; gap: .45rem; flex-wrap: wrap; }
+.chip {
+  font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+  background: var(--card); color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; padding: .35rem .85rem; transition: all .15s;
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.kategorie { margin-bottom: 2rem; }
+.kategorie h3 { font-size: 1.35rem; margin: 0 0 .8rem; display: flex; align-items: center; gap: .5rem; }
+.kategorie h3 .zahl { font-family: var(--sans); font-size: .85rem; color: var(--muted); font-weight: 600; }
+.rezept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .75rem; }
+.rezept {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: .75rem .9rem; display: grid; grid-template-columns: auto 1fr; gap: .15rem .75rem; align-items: start;
+  transition: border-color .15s, box-shadow .15s;
+}
+.rezept:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow); }
+.rezept .emoji { font-size: 1.6rem; grid-row: span 3; line-height: 1.2; }
+.rezept .name { font-weight: 700; line-height: 1.3; }
+.rezept .saisons { font-size: .82rem; color: var(--muted); }
+.rezept .links { font-size: .84rem; display: flex; gap: .7rem; font-weight: 600; }
 .leer { color: var(--muted); font-style: italic; }
-footer { padding: 2rem 1rem 3rem; border-top: 1px solid var(--line); }
+
+/* --- Footer ----------------------------------------------------------- */
+.footer { background: var(--accent-soft); padding: 2rem 0 2.5rem; margin-top: 2rem; text-align: center; }
+.footer p { margin: .25rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* Auf dem Handy: Tageskarten kompakt mit Icon links */
+@media (max-width: 560px) {
+  .plan { gap: .6rem; }
+  .tag-karte { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; row-gap: .15rem; padding: .85rem 1rem; }
+  .tag-karte .emoji { grid-row: 1 / span 4; margin: 0; width: 3rem; height: 3rem; font-size: 1.8rem; align-self: center; }
+  .tag-karte .links { padding-top: .2rem; }
+  .hero { padding: 2.5rem 0 2.25rem; }
+}

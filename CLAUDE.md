@@ -27,3 +27,7 @@ und wird über GitHub Pages (Branch `main`, Ordner `/docs`) veröffentlicht.
 
 - Alles vegetarisch. Poulet-Rezepte bedeuten Vegi-Poulet.
 - Saisonale Zutaten (Spargel, Bärlauch, Wassermelone, Kürbis ...) nur in der Saison.
+
+## Vorlieben
+
+- Nicola mag keinen Rosenkohl: keine Rosenkohl-Rezepte vorschlagen.

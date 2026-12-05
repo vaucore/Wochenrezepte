@@ -4,18 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wochenrezepte</title>
+  <meta name="description" content="Unsere vegetarischen Lieblingsrezepte, saisonal geplant.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥕</text></svg>">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
+  <header class="hero">
+    <div class="hero-deko" id="hero-deko" aria-hidden="true"></div>
+    <div class="wrap hero-inhalt">
+      <p class="hero-kicker" id="hero-kicker">Vegetarisch · saisonal</p>
       <h1>Wochenrezepte</h1>
-      <p class="lead">Unsere vegetarischen Lieblingsrezepte, saisonal geplant.</p>
-      <nav>
-        <a href="#woche">Diese Woche</a>
-        <a href="#neu">Neu entdecken</a>
-        <a href="#alle">Alle Rezepte</a>
+      <p class="hero-lead" id="hero-lead">Unsere Lieblingsrezepte, passend zur Jahreszeit.</p>
+      <nav class="hero-nav">
+        <a href="#woche">🗓️ Wochenplan</a>
+        <a href="#neu">✨ Neu entdecken</a>
+        <a href="#alle">📖 Alle Rezepte</a>
       </nav>
     </div>
   </header>
@@ -23,50 +29,56 @@
   <main class="wrap">
     <section id="woche">
       <div class="section-head">
-        <h2>Wochenplan</h2>
-        <span id="saison-badge" class="badge"></span>
+        <div>
+          <p class="eyebrow">Was kochen wir?</p>
+          <h2>Wochenplan</h2>
+        </div>
+        <div class="actions">
+          <button id="zurueck" type="button" class="btn ghost" hidden>Geplantes Menü</button>
+          <button id="mischen" type="button" class="btn">🎲 Neu mischen</button>
+        </div>
       </div>
       <p id="plan-info" class="muted"></p>
       <ol id="plan" class="plan"></ol>
-      <div class="actions">
-        <button id="mischen" type="button">Neu mischen</button>
-        <button id="zurueck" type="button" class="secondary" hidden>Zum geplanten Menü</button>
-      </div>
     </section>
 
     <section id="neu">
       <div class="section-head">
-        <h2>Neu entdecken</h2>
+        <div>
+          <p class="eyebrow">Frisch aus dem Internet</p>
+          <h2>Neu entdecken</h2>
+        </div>
         <span id="neu-stand" class="muted small"></span>
       </div>
-      <p class="muted">Neue saisonale Rezepte aus dem Internet. Was euch gefällt, kommt in den Backlog. Der Rest wird bei der nächsten Runde verworfen.</p>
-      <div id="neue-rezepte" class="cards"></div>
+      <p class="muted">Gefällt euch etwas, kommt es in unsere Sammlung. Der Rest wird bei der nächsten Runde ersetzt.</p>
+      <div id="neue-rezepte" class="neu-grid"></div>
     </section>
 
     <section id="alle">
       <div class="section-head">
-        <h2>Alle Rezepte</h2>
+        <div>
+          <p class="eyebrow">Unsere Sammlung</p>
+          <h2>Alle Rezepte</h2>
+        </div>
         <span id="anzahl" class="muted small"></span>
       </div>
       <div class="filters">
-        <input id="suche" type="search" placeholder="Suchen, z. B. Kürbis" aria-label="Rezepte durchsuchen">
-        <select id="filter-saison" aria-label="Saison">
-          <option value="">Alle Saisons</option>
-          <option>Frühling</option>
-          <option>Sommer</option>
-          <option>Herbst</option>
-          <option>Winter</option>
-        </select>
-        <select id="filter-kategorie" aria-label="Kategorie">
-          <option value="">Alle Kategorien</option>
-        </select>
+        <label class="suche">
+          <span aria-hidden="true">🔍</span>
+          <input id="suche" type="search" placeholder="Suchen, z. B. Kürbis oder Pasta" aria-label="Rezepte durchsuchen">
+        </label>
+        <div class="chips" id="chips-saison" role="group" aria-label="Saison"></div>
+        <div class="chips" id="chips-kategorie" role="group" aria-label="Kategorie"></div>
       </div>
       <div id="rezepte"></div>
     </section>
   </main>
 
-  <footer class="wrap muted small">
-    Quelle: <a href="https://github.com/vaucore/Wochenrezepte/blob/main/docs/rezept-backlog.md">rezept-backlog.md</a>
+  <footer class="footer">
+    <div class="wrap">
+      <p>🥕 Gekocht mit Liebe. Rezepte von FOOBY, Betty Bossi und aus der eigenen Küche.</p>
+      <p class="small"><a href="https://github.com/vaucore/Wochenrezepte/blob/main/docs/rezept-backlog.md">Backlog auf GitHub bearbeiten</a></p>
+    </div>
   </footer>
 
   <script src="app.js"></script>
