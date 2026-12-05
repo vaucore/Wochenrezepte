@@ -31,3 +31,9 @@ und wird über GitHub Pages (Branch `main`, Ordner `/docs`) veröffentlicht.
 ## Vorlieben
 
 - Nicola mag keinen Rosenkohl: keine Rosenkohl-Rezepte vorschlagen.
+
+## Webseite ändern
+
+- Bei jeder Änderung an `docs/style.css` oder `docs/app.js` die Versionsnummer
+  in `docs/index.html` erhöhen (`style.css?v=N`, `app.js?v=N`), sonst laden
+  Browser alte Dateien aus dem Cache und die Seite bleibt leer.
