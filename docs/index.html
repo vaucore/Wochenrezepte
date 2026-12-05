@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wochenrezepte</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥕</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Wochenrezepte</h1>
+      <p class="lead">Unsere vegetarischen Lieblingsrezepte, saisonal geplant.</p>
+      <nav>
+        <a href="#woche">Diese Woche</a>
+        <a href="#neu">Neu entdecken</a>
+        <a href="#alle">Alle Rezepte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="woche">
+      <div class="section-head">
+        <h2>Wochenplan</h2>
+        <span id="saison-badge" class="badge"></span>
+      </div>
+      <p id="plan-info" class="muted"></p>
+      <ol id="plan" class="plan"></ol>
+      <div class="actions">
+        <button id="mischen" type="button">Neu mischen</button>
+        <button id="zurueck" type="button" class="secondary" hidden>Zum geplanten Menü</button>
+      </div>
+    </section>
+
+    <section id="neu">
+      <div class="section-head">
+        <h2>Neu entdecken</h2>
+        <span id="neu-stand" class="muted small"></span>
+      </div>
+      <p class="muted">Neue saisonale Rezepte aus dem Internet. Was euch gefällt, kommt in den Backlog. Der Rest wird bei der nächsten Runde verworfen.</p>
+      <div id="neue-rezepte" class="cards"></div>
+    </section>
+
+    <section id="alle">
+      <div class="section-head">
+        <h2>Alle Rezepte</h2>
+        <span id="anzahl" class="muted small"></span>
+      </div>
+      <div class="filters">
+        <input id="suche" type="search" placeholder="Suchen, z. B. Kürbis" aria-label="Rezepte durchsuchen">
+        <select id="filter-saison" aria-label="Saison">
+          <option value="">Alle Saisons</option>
+          <option>Frühling</option>
+          <option>Sommer</option>
+          <option>Herbst</option>
+          <option>Winter</option>
+        </select>
+        <select id="filter-kategorie" aria-label="Kategorie">
+          <option value="">Alle Kategorien</option>
+        </select>
+      </div>
+      <div id="rezepte"></div>
+    </section>
+  </main>
+
+  <footer class="wrap muted small">
+    Quelle: <a href="https://github.com/vaucore/Wochenrezepte/blob/main/docs/rezept-backlog.md">rezept-backlog.md</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

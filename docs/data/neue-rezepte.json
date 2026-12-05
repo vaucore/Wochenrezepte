@@ -1,0 +1,29 @@
+{
+  "stand": "2026-12-05",
+  "rezepte": [
+    {
+      "titel": "Gerösteter Kürbis mit Bohnensauce und Salbei",
+      "quelle": "FOOBY",
+      "url": "https://fooby.ch/de/rezepte/28775/geroesteter-kuerbis-mit-bohnensauce-und-salbei",
+      "saisons": ["Herbst", "Winter"],
+      "zeit": "30 Min. aktiv, 1 Std. 30 Min. total",
+      "beschreibung": "Kürbis aus dem Ofen auf einer cremigen Sauce aus weissen Bohnen, Tahini und Knoblauch, mit Pekannüssen und knusprigem Salbei. Vegan."
+    },
+    {
+      "titel": "Rosenkohl-Auflauf mit Kartoffeln",
+      "quelle": "Utopia",
+      "url": "https://utopia.de/ratgeber/rosenkohl-auflauf-ein-vegetarisches-rezept/",
+      "saisons": ["Herbst", "Winter"],
+      "zeit": "20 Min. aktiv, rund 65 Min. total",
+      "beschreibung": "Kartoffeln und Rosenkohl im Rahm-Ei-Guss mit Käse überbacken. Lässt sich am Vortag vorbereiten, dann braucht es nur noch 10 Minuten."
+    },
+    {
+      "titel": "Gefüllter Kürbis mit Kartoffel-Pizokel und Rotkraut",
+      "quelle": "SRF Landfrauenküche",
+      "url": "https://www.srf.ch/sendungen/srf-bi-de-luet-landfrauenkueche/landfrauenkueche-rezepte-2025-rahels-gefuellter-kuerbis-aus-dem-ofen-mit-kartoffel-pizokel",
+      "saisons": ["Herbst", "Winter"],
+      "zeit": "rund 1 Std. 30 Min. mit gekauftem Frischkäse",
+      "beschreibung": "Bündner Wochenendgericht: Hokkaido mit Frischkäse-Füllung, mit Alpkäse, Nüssen und Honig überbacken, dazu Pizokel in Butter und Rotkraut. Im Original wird der Frischkäse selbst gemacht (zwei Tage), gekaufter geht auch."
+    }
+  ]
+}
