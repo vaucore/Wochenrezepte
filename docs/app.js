@@ -132,26 +132,26 @@ function linksHtml(r) {
 
 // --- Wochenplan ----------------------------------------------------------
 
-function autoPlan(rezepte, saison, seed) {
+function autoPlan(rezepte, saison, seed, ausschliessen = new Set()) {
   const rnd = zufall(seed);
   // Saisonale Rezepte kommen doppelt in den Topf, damit sie öfter gewählt werden.
   const topf = [];
   for (const r of rezepte) {
-    if (!passtZuSaison(r, saison)) continue;
+    if (!passtZuSaison(r, saison) || ausschliessen.has(r.name.toLowerCase())) continue;
     topf.push(r);
     if (!r.ganzjaehrig) topf.push(r);
   }
   const gewaehlt = [];
-  const kategorien = new Set();
-  let versuche = 0;
-  while (gewaehlt.length < TAGE.length && versuche < 500 && topf.length) {
-    versuche++;
+  const proKategorie = new Map();
+  for (let versuche = 0; gewaehlt.length < TAGE.length && versuche < 2000 && topf.length; versuche++) {
     const r = topf[Math.floor(rnd() * topf.length)];
     if (gewaehlt.includes(r)) continue;
-    // Möglichst jede Kategorie nur einmal pro Woche.
-    if (kategorien.has(r.kategorie) && versuche < 200) continue;
+    const locker = versuche > 1000; // falls die Regeln nicht erfüllbar sind
+    const vorher = gewaehlt[gewaehlt.length - 1];
+    // Höchstens zwei Gerichte pro Kategorie und nie zweimal dieselbe Kategorie hintereinander.
+    if (!locker && ((proKategorie.get(r.kategorie) || 0) >= 2 || (vorher && vorher.kategorie === r.kategorie))) continue;
     gewaehlt.push(r);
-    kategorien.add(r.kategorie);
+    proKategorie.set(r.kategorie, (proKategorie.get(r.kategorie) || 0) + 1);
   }
   return gewaehlt.map((r, i) => ({ tag: TAGE[i], rezept: r.name }));
 }
@@ -305,7 +305,9 @@ async function start() {
     $("#plan-info").textContent = gemischt
       ? `Neu gemischt aus allen Rezepten, die gerade in die Saison passen.`
       : `Saisonaler Vorschlag für ${datumKurz(montag)} bis ${datumKurz(freitag)}. Er wechselt jede Woche.`;
-    zeigePlan(autoPlan(rezepte, saison, seed), rezepte, gemischt ? null : montag);
+    // Beim Mischen die Gerichte aus dem geplanten Menü weglassen, damit echte Alternativen kommen.
+    const ohne = gemischt && geplantGueltig ? new Set(plan.tage.map((t) => t.rezept.toLowerCase())) : new Set();
+    zeigePlan(autoPlan(rezepte, saison, seed, ohne), rezepte, gemischt ? null : montag);
     $("#zurueck").hidden = !geplantGueltig;
   }
 
