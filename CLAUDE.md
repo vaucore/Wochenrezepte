@@ -37,3 +37,10 @@ und wird über GitHub Pages (Branch `main`, Ordner `/docs`) veröffentlicht.
 - Bei jeder Änderung an `docs/style.css` oder `docs/app.js` die Versionsnummer
   in `docs/index.html` erhöhen (`style.css?v=N`, `app.js?v=N`), sonst laden
   Browser alte Dateien aus dem Cache und die Seite bleibt leer.
+
+## Automatisches Update
+
+- Jeden Samstag um 7:41 (Zürich) erstellt Claude per geplanter Aufgabe den
+  Wochenplan für die nächste Woche und 2-3 neue Rezepte. Nicola wünscht sich
+  (9.12.2026), dass das direkt auf `main` online geht. Wird der Push auf `main`
+  blockiert, stattdessen einen PR öffnen.
