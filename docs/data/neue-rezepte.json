@@ -1,27 +1,29 @@
 {
-  "stand": "2026-12-05",
+  "stand": "2026-12-12",
   "rezepte": [
     {
-      "titel": "Gerösteter Kürbis mit Bohnensauce und Salbei",
+      "titel": "Gebackener Rotkabis mit Balsamico-Linsen",
       "quelle": "FOOBY",
-      "url": "https://fooby.ch/de/rezepte/28775/geroesteter-kuerbis-mit-bohnensauce-und-salbei",
-      "saisons": [
-        "Herbst",
-        "Winter"
-      ],
-      "zeit": "30 Min. aktiv, 1 Std. 30 Min. total",
-      "beschreibung": "Kürbis aus dem Ofen auf einer cremigen Sauce aus weissen Bohnen, Tahini und Knoblauch, mit Pekannüssen und knusprigem Salbei. Vegan."
+      "url": "https://fooby.ch/de/rezepte/20645/gebackener-rotkabis-mit-balsamico-linsen",
+      "saisons": ["Herbst", "Winter"],
+      "zeit": "45 Min. aktiv, 1 Std. 20 Min. total",
+      "beschreibung": "Rotkabis-Schnitze aus dem Ofen auf grünen Linsen mit Balsamico, dazu Baumnüsse und Joghurt. Einfach und sättigend."
     },
     {
-      "titel": "Gefüllter Kürbis mit Kartoffel-Pizokel und Rotkraut",
-      "quelle": "SRF Landfrauenküche",
-      "url": "https://www.srf.ch/sendungen/srf-bi-de-luet-landfrauenkueche/landfrauenkueche-rezepte-2025-rahels-gefuellter-kuerbis-aus-dem-ofen-mit-kartoffel-pizokel",
-      "saisons": [
-        "Herbst",
-        "Winter"
-      ],
-      "zeit": "rund 1 Std. 30 Min. mit gekauftem Frischkäse",
-      "beschreibung": "Bündner Wochenendgericht: Hokkaido mit Frischkäse-Füllung, mit Alpkäse, Nüssen und Honig überbacken, dazu Pizokel in Butter und Rotkraut. Im Original wird der Frischkäse selbst gemacht (zwei Tage), gekaufter geht auch."
+      "titel": "Pastinaken-Gnocchi",
+      "quelle": "FOOBY",
+      "url": "https://fooby.ch/de/rezepte/17396/pastinaken-gnocchi",
+      "saisons": ["Herbst", "Winter"],
+      "zeit": "1 Std. 15 Min. aktiv, 1 Std. 45 Min. total",
+      "beschreibung": "Hausgemachte Gnocchi aus Pastinaken und Kartoffeln mit Sbrinz, getoppt mit knusprigen Brotbröseln, Kernen, Knoblauch und Rosmarin."
+    },
+    {
+      "titel": "Winter-Crespelle",
+      "quelle": "Betty Bossi",
+      "url": "https://www.bettybossi.ch/de/rezepte/rezept/winter-crespelle-10003625/",
+      "saisons": ["Winter"],
+      "zeit": "rund 2 Std., gut fürs Wochenende",
+      "beschreibung": "Crêpes gefüllt mit Schwarzwurzeln, Federkohl und Ricotta, mit Tomaten-Rahm-Sauce und Gruyère im Ofen überbacken."
     }
   ]
 }

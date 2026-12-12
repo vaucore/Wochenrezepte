@@ -1,12 +1,12 @@
 {
-  "von": "2026-12-07",
-  "bis": "2026-12-11",
-  "notiz": "Winterwoche mit Kürbis, Lauch, Pilzen und Marroni.",
+  "von": "2026-12-14",
+  "bis": "2026-12-18",
+  "notiz": "Wärmende Winterwoche mit Pilzen, Lauch und Käse.",
   "tage": [
-    { "tag": "Montag", "rezept": "Kürbisrisotto" },
-    { "tag": "Dienstag", "rezept": "Spinat-Linsen-Daal" },
-    { "tag": "Mittwoch", "rezept": "Spätzlipfanne mit Pilzen, Lauch und Marroni" },
-    { "tag": "Donnerstag", "rezept": "Randen-Apfelsalat", "notiz": "mit Brot und Käse, schnell gemacht" },
-    { "tag": "Freitag", "rezept": "Raclette-Schnitten mit Kürbis" }
+    { "tag": "Montag", "rezept": "Mildes Curry mit Kichererbsen, Blumenkohl, Tofu oder Gemüse", "notiz": "mit Reis oder Naan" },
+    { "tag": "Dienstag", "rezept": "Ofenkartoffeln mit Pilzrahm" },
+    { "tag": "Mittwoch", "rezept": "Käsewähe", "notiz": "dazu ein grüner Salat" },
+    { "tag": "Donnerstag", "rezept": "Lauch-Rahm-Spätzli oder Schupfnudelpfanne" },
+    { "tag": "Freitag", "rezept": "Fajitas", "notiz": "schnell gemacht zum Wochenende" }
   ]
 }
