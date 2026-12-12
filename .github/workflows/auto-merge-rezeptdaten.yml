@@ -1,0 +1,55 @@
+# Mergt PRs von Claude automatisch, wenn sie NUR Rezeptdaten ändern
+# (Wochenplan, neue Rezepte, Backlog). Alles andere braucht weiterhin
+# einen manuellen Merge. Von Nicola am 12.12.2026 so gewünscht.
+name: Auto-Merge Rezeptdaten
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+jobs:
+  auto-merge:
+    # Nur Branches aus diesem Repo (keine Forks), die mit claude/ beginnen.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'claude/') &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Prüfen, dass nur Rezeptdaten geändert wurden
+        id: check
+        run: |
+          gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
+          echo "Geänderte Dateien:"; cat files.txt
+          if grep -qvE '^(docs/data/[^/]+\.json|docs/rezept-backlog\.md)$' files.txt; then
+            echo "PR ändert mehr als Rezeptdaten, kein Auto-Merge."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: JSON-Dateien prüfen
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          for f in $(grep '\.json$' files.txt); do
+            gh api "repos/$REPO/contents/$f?ref=${{ github.event.pull_request.head.sha }}" --jq '.content' | base64 -d | jq empty
+            echo "$f ist gültiges JSON"
+          done
+
+      - name: Mergen
+        if: steps.check.outputs.ok == 'true'
+        run: gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=merge -f sha="${{ github.event.pull_request.head.sha }}"
+
+      - name: Seite neu bauen
+        if: steps.check.outputs.ok == 'true'
+        run: gh api -X POST "repos/$REPO/pages/builds" || echo "Pages-Build wird ohnehin durch den Push ausgelöst."
