@@ -1,12 +1,12 @@
 {
-  "von": "2026-12-14",
-  "bis": "2026-12-18",
-  "notiz": "Wärmende Winterwoche mit Pilzen, Lauch und Käse.",
+  "von": "2026-12-21",
+  "bis": "2026-12-25",
+  "notiz": "Weihnachtswoche: unter der Woche einfach, an Heiligabend und Weihnachten etwas Feines.",
   "tage": [
-    { "tag": "Montag", "rezept": "Mildes Curry mit Kichererbsen, Blumenkohl, Tofu oder Gemüse", "notiz": "mit Reis oder Naan" },
-    { "tag": "Dienstag", "rezept": "Ofenkartoffeln mit Pilzrahm" },
-    { "tag": "Mittwoch", "rezept": "Käsewähe", "notiz": "dazu ein grüner Salat" },
-    { "tag": "Donnerstag", "rezept": "Lauch-Rahm-Spätzli oder Schupfnudelpfanne" },
-    { "tag": "Freitag", "rezept": "Fajitas", "notiz": "schnell gemacht zum Wochenende" }
+    { "tag": "Montag", "rezept": "Veganer Wintereintopf mit Stock (FOOBY)" },
+    { "tag": "Dienstag", "rezept": "Süsskartoffel-Spinat-Auflauf (FOOBY)" },
+    { "tag": "Mittwoch", "rezept": "Gemüserösti mit Würstchen", "notiz": "mit Vegi-Würstchen" },
+    { "tag": "Donnerstag", "rezept": "Lasagne", "notiz": "Heiligabend, lässt sich am Vortag vorbereiten" },
+    { "tag": "Freitag", "rezept": "Feta-Pilz-Flammkuchen", "notiz": "Weihnachten, dazu ein grüner Salat" }
   ]
 }
