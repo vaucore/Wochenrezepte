@@ -1,29 +1,29 @@
 {
-  "stand": "2026-12-12",
+  "stand": "2026-12-19",
   "rezepte": [
     {
-      "titel": "Gebackener Rotkabis mit Balsamico-Linsen",
+      "titel": "Waldpilz-Wellington",
       "quelle": "FOOBY",
-      "url": "https://fooby.ch/de/rezepte/20645/gebackener-rotkabis-mit-balsamico-linsen",
+      "url": "https://fooby.ch/de/rezepte/14429/waldpilz-wellington",
       "saisons": ["Herbst", "Winter"],
-      "zeit": "45 Min. aktiv, 1 Std. 20 Min. total",
-      "beschreibung": "Rotkabis-Schnitze aus dem Ofen auf grünen Linsen mit Balsamico, dazu Baumnüsse und Joghurt. Einfach und sättigend."
+      "zeit": "15 Min. aktiv, 50 Min. total",
+      "beschreibung": "Steinpilze, Champignons und Zucchetti mit Frischkäse und Rahmspinat im Blätterteig gebacken. Ein festlicher Hauptgang, der schnell gemacht ist."
     },
     {
-      "titel": "Pastinaken-Gnocchi",
+      "titel": "Gemüsestrudel mit Estragon-Dip",
       "quelle": "FOOBY",
-      "url": "https://fooby.ch/de/rezepte/17396/pastinaken-gnocchi",
+      "url": "https://fooby.ch/de/rezepte/28521/gemuesestrudel-mit-estragon-dip",
       "saisons": ["Herbst", "Winter"],
-      "zeit": "1 Std. 15 Min. aktiv, 1 Std. 45 Min. total",
-      "beschreibung": "Hausgemachte Gnocchi aus Pastinaken und Kartoffeln mit Sbrinz, getoppt mit knusprigen Brotbröseln, Kernen, Knoblauch und Rosmarin."
+      "zeit": "40 Min. aktiv, 1 Std. 40 Min. total",
+      "beschreibung": "Knuspriger Strudel mit Kartoffeln, Lauch und Rosmarin, dazu ein cremiger Estragon-Dip mit Röstzwiebeln. Vegan."
     },
     {
-      "titel": "Winter-Crespelle",
-      "quelle": "Betty Bossi",
-      "url": "https://www.bettybossi.ch/de/rezepte/rezept/winter-crespelle-10003625/",
+      "titel": "Dreikönigs-Strudel mit Spinat und Feta",
+      "quelle": "FOOBY",
+      "url": "https://fooby.ch/de/rezepte/20789/dreikoenigs-strudel-mit-spinat-und-feta",
       "saisons": ["Winter"],
-      "zeit": "rund 2 Std., gut fürs Wochenende",
-      "beschreibung": "Crêpes gefüllt mit Schwarzwurzeln, Federkohl und Ricotta, mit Tomaten-Rahm-Sauce und Gruyère im Ofen überbacken."
+      "zeit": "30 Min. aktiv, 1 Std. 5 Min. total",
+      "beschreibung": "Strudel mit Spinat, Feta und etwas Chili, mit einer versteckten Mandel wie beim Dreikönigskuchen. Passt zum 6. Januar."
     }
   ]
 }
