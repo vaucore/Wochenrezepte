@@ -1,12 +1,12 @@
 {
-  "von": "2026-12-21",
-  "bis": "2026-12-25",
-  "notiz": "Weihnachtswoche: unter der Woche einfach, an Heiligabend und Weihnachten etwas Feines.",
+  "von": "2026-12-28",
+  "bis": "2027-01-01",
+  "notiz": "Zwischen den Jahren: Raclette-Schnitten an Silvester, etwas Gemütliches an Neujahr.",
   "tage": [
-    { "tag": "Montag", "rezept": "Veganer Wintereintopf mit Stock (FOOBY)" },
-    { "tag": "Dienstag", "rezept": "Süsskartoffel-Spinat-Auflauf (FOOBY)" },
-    { "tag": "Mittwoch", "rezept": "Gemüserösti mit Würstchen", "notiz": "mit Vegi-Würstchen" },
-    { "tag": "Donnerstag", "rezept": "Lasagne", "notiz": "Heiligabend, lässt sich am Vortag vorbereiten" },
-    { "tag": "Freitag", "rezept": "Feta-Pilz-Flammkuchen", "notiz": "Weihnachten, dazu ein grüner Salat" }
+    { "tag": "Montag", "rezept": "Polenta mit Pilzragout" },
+    { "tag": "Dienstag", "rezept": "Kürbiswähe" },
+    { "tag": "Mittwoch", "rezept": "Risotto mit Gorgonzola und Lauch" },
+    { "tag": "Donnerstag", "rezept": "Raclette-Schnitten mit Kürbis", "notiz": "Silvester" },
+    { "tag": "Freitag", "rezept": "Kartoffelstock mit Bratensauce, Vegi-Fleischbällchen und gefrorenem Gemüse", "notiz": "Neujahr" }
   ]
 }

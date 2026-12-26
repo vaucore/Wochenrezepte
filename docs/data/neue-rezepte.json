@@ -1,29 +1,21 @@
 {
-  "stand": "2026-12-19",
+  "stand": "2026-12-26",
   "rezepte": [
     {
-      "titel": "Waldpilz-Wellington",
+      "titel": "Quark-Pizokel mit Federkohl",
       "quelle": "FOOBY",
-      "url": "https://fooby.ch/de/rezepte/14429/waldpilz-wellington",
+      "url": "https://fooby.ch/de/rezepte/26231/quark-pizokel-mit-federkohl",
       "saisons": ["Herbst", "Winter"],
-      "zeit": "15 Min. aktiv, 50 Min. total",
-      "beschreibung": "Steinpilze, Champignons und Zucchetti mit Frischkäse und Rahmspinat im Blätterteig gebacken. Ein festlicher Hauptgang, der schnell gemacht ist."
+      "zeit": "50 Min.",
+      "beschreibung": "Bündner Pizokel aus Quarkteig mit Federkohl, Rahm, Sultaninen und Kümmel. Schnell gemacht und wärmend."
     },
     {
-      "titel": "Gemüsestrudel mit Estragon-Dip",
+      "titel": "Pilz-Wirz-Cannelloni",
       "quelle": "FOOBY",
-      "url": "https://fooby.ch/de/rezepte/28521/gemuesestrudel-mit-estragon-dip",
+      "url": "https://fooby.ch/de/rezepte/25762/pilz-wirz-cannelloni",
       "saisons": ["Herbst", "Winter"],
-      "zeit": "40 Min. aktiv, 1 Std. 40 Min. total",
-      "beschreibung": "Knuspriger Strudel mit Kartoffeln, Lauch und Rosmarin, dazu ein cremiger Estragon-Dip mit Röstzwiebeln. Vegan."
-    },
-    {
-      "titel": "Dreikönigs-Strudel mit Spinat und Feta",
-      "quelle": "FOOBY",
-      "url": "https://fooby.ch/de/rezepte/20789/dreikoenigs-strudel-mit-spinat-und-feta",
-      "saisons": ["Winter"],
-      "zeit": "30 Min. aktiv, 1 Std. 5 Min. total",
-      "beschreibung": "Strudel mit Spinat, Feta und etwas Chili, mit einer versteckten Mandel wie beim Dreikönigskuchen. Passt zum 6. Januar."
+      "zeit": "40 Min. aktiv, 1 Std. 10 Min. total",
+      "beschreibung": "Cannelloni mit einer Füllung aus Pilzen, Wirz, Salbei und Crème fraîche, mit Parmesan überbacken."
     }
   ]
 }
