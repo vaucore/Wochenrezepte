@@ -41,6 +41,9 @@ und wird über GitHub Pages (Branch `main`, Ordner `/docs`) veröffentlicht.
 ## Automatisches Update
 
 - Jeden Samstag um 7:41 (Zürich) erstellt Claude per geplanter Aufgabe den
-  Wochenplan für die nächste Woche und 2-3 neue Rezepte. Nicola wünscht sich
-  (9.12.2026), dass das direkt auf `main` online geht. Wird der Push auf `main`
-  blockiert, stattdessen einen PR öffnen.
+  Wochenplan für die nächste Woche und 2-3 neue Rezepte und öffnet einen PR
+  von einem `claude/`-Branch.
+- Der Workflow `.github/workflows/auto-merge-rezeptdaten.yml` mergt solche PRs
+  automatisch, wenn sie nur `docs/data/*.json` und `docs/rezept-backlog.md`
+  ändern (von Nicola am 12.12.2026 so gewünscht). Daten-Updates deshalb nie mit
+  Code-Änderungen im selben PR mischen.
