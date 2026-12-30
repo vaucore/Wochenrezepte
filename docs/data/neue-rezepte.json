@@ -1,29 +1,21 @@
 {
-  "stand": "2026-12-12",
+  "stand": "2026-12-26",
   "rezepte": [
     {
-      "titel": "Gebackener Rotkabis mit Balsamico-Linsen",
+      "titel": "Quark-Pizokel mit Federkohl",
       "quelle": "FOOBY",
-      "url": "https://fooby.ch/de/rezepte/20645/gebackener-rotkabis-mit-balsamico-linsen",
+      "url": "https://fooby.ch/de/rezepte/26231/quark-pizokel-mit-federkohl",
       "saisons": ["Herbst", "Winter"],
-      "zeit": "45 Min. aktiv, 1 Std. 20 Min. total",
-      "beschreibung": "Rotkabis-Schnitze aus dem Ofen auf grünen Linsen mit Balsamico, dazu Baumnüsse und Joghurt. Einfach und sättigend."
+      "zeit": "50 Min.",
+      "beschreibung": "Bündner Pizokel aus Quarkteig mit Federkohl, Rahm, Sultaninen und Kümmel. Schnell gemacht und wärmend."
     },
     {
-      "titel": "Pastinaken-Gnocchi",
+      "titel": "Pilz-Wirz-Cannelloni",
       "quelle": "FOOBY",
-      "url": "https://fooby.ch/de/rezepte/17396/pastinaken-gnocchi",
+      "url": "https://fooby.ch/de/rezepte/25762/pilz-wirz-cannelloni",
       "saisons": ["Herbst", "Winter"],
-      "zeit": "1 Std. 15 Min. aktiv, 1 Std. 45 Min. total",
-      "beschreibung": "Hausgemachte Gnocchi aus Pastinaken und Kartoffeln mit Sbrinz, getoppt mit knusprigen Brotbröseln, Kernen, Knoblauch und Rosmarin."
-    },
-    {
-      "titel": "Winter-Crespelle",
-      "quelle": "Betty Bossi",
-      "url": "https://www.bettybossi.ch/de/rezepte/rezept/winter-crespelle-10003625/",
-      "saisons": ["Winter"],
-      "zeit": "rund 2 Std., gut fürs Wochenende",
-      "beschreibung": "Crêpes gefüllt mit Schwarzwurzeln, Federkohl und Ricotta, mit Tomaten-Rahm-Sauce und Gruyère im Ofen überbacken."
+      "zeit": "40 Min. aktiv, 1 Std. 10 Min. total",
+      "beschreibung": "Cannelloni mit einer Füllung aus Pilzen, Wirz, Salbei und Crème fraîche, mit Parmesan überbacken."
     }
   ]
 }

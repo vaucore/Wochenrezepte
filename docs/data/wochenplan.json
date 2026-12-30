@@ -1,12 +1,12 @@
 {
-  "von": "2026-12-14",
-  "bis": "2026-12-18",
-  "notiz": "Wärmende Winterwoche mit Pilzen, Lauch und Käse.",
+  "von": "2026-12-28",
+  "bis": "2027-01-01",
+  "notiz": "Zwischen den Jahren: Raclette-Schnitten an Silvester, etwas Gemütliches an Neujahr.",
   "tage": [
-    { "tag": "Montag", "rezept": "Mildes Curry mit Kichererbsen, Blumenkohl, Tofu oder Gemüse", "notiz": "mit Reis oder Naan" },
-    { "tag": "Dienstag", "rezept": "Ofenkartoffeln mit Pilzrahm" },
-    { "tag": "Mittwoch", "rezept": "Käsewähe", "notiz": "dazu ein grüner Salat" },
-    { "tag": "Donnerstag", "rezept": "Lauch-Rahm-Spätzli oder Schupfnudelpfanne" },
-    { "tag": "Freitag", "rezept": "Fajitas", "notiz": "schnell gemacht zum Wochenende" }
+    { "tag": "Montag", "rezept": "Polenta mit Pilzragout" },
+    { "tag": "Dienstag", "rezept": "Kürbiswähe" },
+    { "tag": "Mittwoch", "rezept": "Risotto mit Gorgonzola und Lauch" },
+    { "tag": "Donnerstag", "rezept": "Raclette-Schnitten mit Kürbis", "notiz": "Silvester" },
+    { "tag": "Freitag", "rezept": "Kartoffelstock mit Bratensauce, Vegi-Fleischbällchen und gefrorenem Gemüse", "notiz": "Neujahr" }
   ]
 }
