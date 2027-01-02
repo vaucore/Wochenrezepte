@@ -1,21 +1,29 @@
 {
-  "stand": "2026-12-26",
+  "stand": "2027-01-02",
   "rezepte": [
     {
-      "titel": "Quark-Pizokel mit Federkohl",
+      "titel": "Winterliche Gemüsesuppe mit Kräuterdumplings",
       "quelle": "FOOBY",
-      "url": "https://fooby.ch/de/rezepte/26231/quark-pizokel-mit-federkohl",
+      "url": "https://fooby.ch/de/rezepte/24474/winterliche-gemuesesuppe-mit-kraeuterdumplings",
       "saisons": ["Herbst", "Winter"],
-      "zeit": "50 Min.",
-      "beschreibung": "Bündner Pizokel aus Quarkteig mit Federkohl, Rahm, Sultaninen und Kümmel. Schnell gemacht und wärmend."
+      "zeit": "30 Min.",
+      "beschreibung": "Kräftige Suppe mit Butternut, Federkohl, Sellerie, Rüebli und Lauch, darin fluffige Kräuterklösschen. Vegan und schnell gemacht."
     },
     {
-      "titel": "Pilz-Wirz-Cannelloni",
+      "titel": "Wintergemüse-Bowl",
       "quelle": "FOOBY",
-      "url": "https://fooby.ch/de/rezepte/25762/pilz-wirz-cannelloni",
-      "saisons": ["Herbst", "Winter"],
-      "zeit": "40 Min. aktiv, 1 Std. 10 Min. total",
-      "beschreibung": "Cannelloni mit einer Füllung aus Pilzen, Wirz, Salbei und Crème fraîche, mit Parmesan überbacken."
+      "url": "https://fooby.ch/de/rezepte/16651/wintergemuese-bowl",
+      "saisons": ["Winter"],
+      "zeit": "45 Min. aktiv, 1 Std. 45 Min. total",
+      "beschreibung": "Geröstete Rüebli, Süsskartoffeln, Randen und Petersilienwurzel auf Vollkornreis mit Rucola und einem Sauerrahm-Senf-Salbei-Dressing."
+    },
+    {
+      "titel": "Gerösteter Topinambur mit Burrata",
+      "quelle": "FOOBY",
+      "url": "https://fooby.ch/de/rezepte/16708/geroesteter-topinambur-mit-burrata",
+      "saisons": ["Winter"],
+      "zeit": "20 Min. aktiv, 1 Std. 10 Min. total",
+      "beschreibung": "Topinambur aus dem Ofen mit Rosmarin, Honig und Rauchpaprika, dazu cremige Burrata. Eigentlich eine Vorspeise, mit Brot ein leichtes Znacht."
     }
   ]
 }
